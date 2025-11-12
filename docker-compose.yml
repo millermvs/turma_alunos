@@ -1,0 +1,37 @@
+services:
+
+  treino_api: 
+     container_name: springboot-praticarapi
+     restart: always
+     build:
+        context: . 
+        dockerfile: Dockerfile
+     ports:
+        - "8080:8080"
+     networks:
+        - praticarapi-network
+     depends_on:
+        - postgres
+     environment:
+        SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/db_praticar
+
+  postgres:
+    image: postgres:16
+    container_name: postgres-treinoapi
+    restart: always
+    environment:
+      POSTGRES_DB: db_praticar
+      POSTGRES_USER: user_treino
+      POSTGRES_PASSWORD: user_treino
+    ports:
+      - "5434:5432"
+    networks:
+      - praticarapi-network
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+networks:
+  praticarapi-network:
+
+volumes:
+  postgres_data:
